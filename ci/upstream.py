@@ -15,6 +15,35 @@ upstream = {
     "7aa1bb617ff3de9f3a68e6f2e91e5055acd2eecced677628f341a342130f18d5",
 }
 reports = {
+    "Sauer.Links.one_loose",
+    "Sauer.Links.single_payment",
+    "Sauer.Links.single_bonus",
+    "Sauer.Links.discount_sub",
+    "Sauer.Links.fat_info",
+    "Sauer.Links.broad",
+    "Sauer.Links.stacked",
+    "Sauer.Links.nondiscount",
+    "Sauer.Links.bill_count",
+    "Sauer.Links.discounted_price",
+    "Sauer.Links.bills",
+    "Sauer.Links.discount_count",
+    "Sauer.Links.row_net",
+    "Sauer.Links.total_bill",
+    "Sauer.Links.Bad.five_books",
+    "Sauer.Links.Bad.without_rows",
+    "Sauer.Links.Bad.nine",
+    "Sauer.Links.Bad.project",
+    "Sauer.Links.Bad.project_price",
+    "Sauer.Links.Bad.bill_upper",
+    "Sauer.Links.Bad.little",
+    "Sauer.Links.through_sixteen",
+    "Sauer.Links.eight_transfer",
+    "Sauer.Links.new_four_bound",
+    "Sauer.Links.new_local_cover",
+    "Sauer.Links.erdos_719_local_sixteen",
+    "Sauer.Links.erdos_719_sixteen",
+    "Sauer.Links.with_local_sixteen",
+    "Sauer.Links.with_sixteen",
     "Sauer.Links.is_alt",
     "Sauer.Links.in_block",
     "Sauer.Links.block_size",
@@ -282,7 +311,10 @@ def compare(directory):
     scope = "∀ r : ℕ, 3 ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))), "
     one = r" \(ten : TenCheck\)"
     both = one + r" \(seven : SevenCheck\)"
+    eight = one + r" \(eight : EightCheck\)"
     for name, assumption in (
+        ("with_local_sixteen" + eight, "Mixed r 16 11 (simplices H r)"),
+        ("with_sixteen" + eight, "(∀ M ⊆ simplices H r, Packed M → M.card ≤ 16)"),
         ("on_eight_extra" + one, "n ≤ r+8"),
         ("with_local_condition" + both, "Mixed r 14 11 (simplices H r)"),
         ("with_fourteen" + both, "(∀ M ⊆ simplices H r, Packed M → M.card ≤ 14)"),
@@ -290,7 +322,7 @@ def compare(directory):
         require(statement(source, name) == scope + assumption + " →" + body,
                 "Unexpected hypotheses or conclusion in " + name)
     print(f"Five definitions and the restricted #719 conclusions match Formal Conjectures at {rev}.")
-    print("The order bound uses TenCheck. Both packing bounds use TenCheck and SevenCheck.")
+    print("The order bound uses TenCheck. The packing results require TenCheck and either SevenCheck (original) or EightCheck (supplement).")
 
 def audit(log):
     actual = set()

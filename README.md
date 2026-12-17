@@ -29,25 +29,26 @@ The [thirteen-page paper](paper.pdf) gives the initial bounds seven and fourteen
 
 [Sections 2–4](eight.pdf) choose a spanning maximum packing of eight triples and rule it out by exchanges of at most four rows. [eight.cpp](src/eight.cpp) eliminates all 14,458 connected classes on 11 to 17 points. [classes.cpp](src/classes.cpp) independently checks the catalogue of 14,843 classes before the order restriction. It checks the enumeration, while the branching proof runs in the first program. [The test script](ci/check_eight.py) also rejects four corruptions of the catalogue and a premature termination of the final search. Sections 5–6 give the new saving in the links and the proof for four-sets by hand.
 
-## Lean 4 proof of the original reductions
+## Lean 4 proofs of the reductions
 
-The [Lean code](formal/Bridge.lean) reduces the original decomposition results (seven, fourteen and the order bound) to **two explicit statements about finite families of triples**. Lean checks the deductions. The separate C++ programs, together with the arguments in Sections 3–9, justify the finite statements. The computations and their interpretation as those two statements are outside the Lean kernel.
+The [Lean code](formal/Bridge.lean) reduces each packing result to **two explicit statements about finite families of triples**. The order result only needs the first one. Lean checks the deductions. The separate C++ programs, together with the arguments in Sections 3–9, justify the finite statements. The computations and their interpretation as those two statements are outside the Lean kernel.
 
 | Input | Exact requirement | Use |
 | --- | --- | --- |
 | [TenCheck](formal/Back.lean) | In every family of triples on `Fin 10`, there is a packing whose removal leaves a family covered by at most twice as many pairs as packed triples. This input does not require the packing to be maximum. | Gives the order bound on its own. |
 | [SevenCheck](formal/Fourteen.lean) | Every family of triples on `Fin 15` of packing number at most seven has a pair cover of size at most twice its packing number. | Together with `TenCheck`, gives the original packing bounds through seven and fourteen. |
+| [EightCheck](formal/Extension.lean) | Every family of triples on Fin 17 of packing number at most eight has a pair cover of size at most twice its packing number. | Replaces SevenCheck in the supplement, giving the bounds through eight and sixteen. |
 
-Both inputs are parameters of the relevant theorems. Neither is declared as an axiom. An axiom report for an implication certifies the deduction while leaving the premises visible.
+Each input is a parameter of the relevant theorems. None is declared as an axiom. An axiom report for an implication certifies the deduction while leaving the premises visible.
 
 * [Support.lean](formal/Support.lean) proves Lemma 5. More generally, [finite_triples](formal/Fourteen.lean) reduces the bound for any fixed packing limit $b$ at arbitrary order to $2b+1$ points. It uses no finite computation.
 * [Selection.lean](formal/Selection.lean), [Augment.lean](formal/Augment.lean) and [Buy.lean](formal/Buy.lean) prove the simultaneous choice and Lemma 6, without invoking the code-list test.
 * [Pin.lean](formal/Pin.lean) proves the counting contradiction in Section 12. [Mixed.lean](formal/Mixed.lean) passes from four-sets to arbitrary ordered links.
 * [Bridge.lean](formal/Bridge.lean) displays all additional conditions in the order of the quantifiers used by [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/719.lean). [The upstream check](ci/upstream.py) compares five definitions and the restricted conclusions bytewise or after folding whitespace as appropriate.
 
-For the supplement, the general support reduction also applies at eight. The eight-row exclusion and the passage to sixteen in the supplement are outside this Lean verification.
+For the supplement, [OneMore.lean](formal/OneMore.lean) saves a face at one extra row. [Broad.lean](formal/Broad.lean), [Nondiscount.lean](formal/Nondiscount.lean) and [Bill.lean](formal/Bill.lean) implement Section 5 with a sufficient test for the saving. A book with at most one possible private tip missing must be clean. This is enough for the sum, since all other books supply at most $n-6$ private members. The simultaneous choice theorem from the original proof replaces the direct three-position count. [Sixteen.lean](formal/Sixteen.lean) concludes the contradiction and [Extension.lean](formal/Extension.lean) applies it at every rank. The Lean reductions to Fin 10 and Fin 17 include the full analytic step to sixteen. The finite computations are checked separately in C++.
 
-The [verification workflow](.github/workflows/verify.yml) runs the Lean job and the three computational jobs at the same revision. The Lean job builds 40 project modules, inspects the axiom reports for 227 declarations, tests eight alterations of the hypotheses or conclusion and replays the project in a fresh kernel.
+The [verification workflow](.github/workflows/verify.yml) runs the Lean job and the three computational jobs at the same revision. The Lean job builds 49 project modules, inspects the axiom reports for 256 declarations, tests twelve alterations of the hypotheses or conclusion and replays the project in a fresh kernel.
 
 From a new clone with Lean 4.33.1 available through elan, use the following commands. The first command fetches only the pinned Git revisions in the lockfile. The upstream check additionally needs Python 3 and curl.
 

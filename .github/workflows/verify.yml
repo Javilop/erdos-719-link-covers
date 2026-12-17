@@ -72,7 +72,7 @@ jobs:
           retention-days: 30
 
   formal:
-    name: Lean reductions to Fin 10 and Fin 15
+    name: Lean reductions to Fin 10, 15 and 17
     timeout-minutes: 55
     runs-on: ubuntu-24.04
     env:
@@ -106,7 +106,7 @@ jobs:
           lake build --wfail | tee ../results/build.txt
           lake env lean -DwarningAsError=true Audit.lean | tee ../results/axioms.txt
           python3 -B ../ci/upstream.py --axioms ../results/axioms.txt
-      - name: Eight edits that must fail in Lean
+      - name: Twelve edits that must fail in Lean
         run: |
           set -euo pipefail
           python3 -B ci/negative-lean.py | tee results/negative-lean.txt
@@ -120,12 +120,12 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo '## Lean reductions to the two finite inputs'
+            echo '## Lean reductions to finite inputs'
             echo
             echo "Commit $GITHUB_SHA"
             echo "Run $GITHUB_RUN_ID"
             echo
-            echo 'The order result assumes TenCheck on Fin 10. The packing results also assume SevenCheck on Fin 15. The C++ computations are separate from the kernel replay.'
+            echo 'The order result assumes TenCheck on Fin 10. The original packing bounds also assume SevenCheck on Fin 15. The supplement uses EightCheck on Fin 17 in its place. The C++ computations are separate from the kernel replay.'
             echo '~~~text'
             cat results/statement.txt results/negative-lean.txt results/axioms.txt
             echo '~~~'

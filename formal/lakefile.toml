@@ -9,4 +9,4 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "Sauer719"
-roots = ["Alternatives", "Audit", "Augment", "Back", "Base", "BestRows", "Bridge", "Buy", "CodeTable", "Cones", "ConnectedRows", "Contacts", "Decomposition", "Divisions", "DoubleCount", "Fourteen", "Geometry", "Menus", "Minimal", "Mixed", "Moves", "Numbers", "Obstruction", "OrderedLinks", "OrderedTransfer", "Packing", "Pairings", "Pin", "Positions", "Projection", "Reachable", "Rename", "Repeated", "RowCovers", "Selection", "Statement", "Support", "Totals", "TwoBooks", "WeakLinks"]
+roots = ["AllBills", "Alternatives", "Audit", "Augment", "Back", "Base", "BestRows", "Bill", "Bridge", "Broad", "Buy", "CodeTable", "Cones", "ConnectedRows", "Contacts", "Decomposition", "Divisions", "DoubleCount", "Extension", "Fourteen", "Geometry", "LowerBill", "Menus", "Minimal", "Mixed", "Moves", "Net", "Nondiscount", "Numbers", "Obstruction", "OneMore", "OrderedLinks", "OrderedTransfer", "Packing", "Pairings", "Pin", "Positions", "Projection", "Reachable", "Rename", "Repeated", "RowCovers", "Selection", "Sixteen", "Statement", "Support", "Totals", "TwoBooks", "WeakLinks"]

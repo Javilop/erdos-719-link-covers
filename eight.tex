@@ -1,0 +1,408 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Packing eight triples and sixteen four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-link-covers}{\texttt{github.com/Javilop/erdos-719-link-covers}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\markref}[1]{\textbf{\color{sea}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing eight triples and sixteen four-sets}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 17 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pt}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\contact}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\cc}{\operatorname{cov}}
+\newcommand{\st}{\mathcal S}
+\newcommand{\mnu}{\operatorname{match}}
+\newcommand{\spt}{\operatorname{supp}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Packing eight triples and\\ sixteen four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 17 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the Aharoni--Zerbib cover bound for arbitrary triple families
+of packing number at most eight and for arbitrary four-set families
+of packing number at most sixteen. For triples we exclude a minimal
+counterexample by exchanging up to four packing members at a time.
+For four-sets a local count lets us replace three payments in a link
+by a single pair. The result gives a local condition for the
+Erdős--Sauer decomposition bound at arbitrary order and rank at least
+three.
+
+\sect{1}{Results}
+In a finite family of $k$-sets, a \emph{face} is a $(k-1)$-set. Two
+members \emph{touch} if they share a face. A packing consists of
+members no two of which touch. Write $\nu$ for the largest size of a
+packing and $\tau$ for the minimum number of faces covering all
+members by inclusion. The points are the elements of the union.
+
+\heading{Theorem 1}
+For a family $\HH$ of triples, $\nu(\HH)\le8$ implies
+$\tau(\HH)\le 2\nu(\HH)$.
+
+\heading{Theorem 2}
+For a family $\F$ of four-sets, $\nu(\F)\le16$ implies
+$\tau(\F)\le3\nu(\F)$.
+
+Each factor is best possible, even for prescribed positive packing
+number in the indicated range. Take disjoint copies of all $k$-sets
+on $k+1$ points. Within a copy any two members touch, and a face
+covers exactly two members. Pairing the members and covering a
+possible leftover attains $\lceil(k+1)/2\rceil$ faces.
+
+These are cases of the conjecture of Aharoni and
+Zerbib~\cite{az}. Parker~\cite{par} proved the corresponding bound
+through packing number three for general $k$. This supplement builds
+on the bounds seven and fourteen in~\cite{prev}. We use the results
+of that paper on ten points and on the support of a maximum packing,
+and its simultaneous choice lemma. Section 7 gives the application
+to Erdős Problem 719.
+
+\heading{Files}
+The articles, source code and instructions for reproducing the
+finite steps are at
+\begin{center}\repo.\end{center}
+
+\newpage
+\sect{2}{A packing with minimum priority}
+Suppose Theorem 1 fails and take a counterexample $\HH$ with
+the fewest members. By Theorem 1 of~\cite{prev}, the packing
+number is eight and there are at least eleven points. A packing
+of size eight will be called a maximum, and its members rows.
+
+Every maximum is connected when rows are joined by nonempty
+intersection. Indeed, each member touches some row by maximality,
+and cannot touch rows in different components since two pairs of a
+triple meet. The members assigned to any component have packing number
+equal to its number of rows, since their packings combine with the
+rows of every other component. Two or more components would therefore
+give a cover by minimality. By Lemma 5 of~\cite{prev} some maximum
+uses every point. Fix such a maximum $M$. A connected packing of
+eight rows uses at most $3+2\cdot7=17$ points.
+
+\heading{Choice of $M$}
+Among the spanning maxima first minimize the number of unordered
+pairs of rows with nonempty intersection. Then minimize a canonical
+code of the incidence matrix. The following convention specifies the
+tie break and the isomorphism test used in the computation.
+
+Order the rows by increasing number of other rows they meet,
+permuting rows freely in ties. For each such order label the points
+from zero by decreasing lexicographic order of their incidence
+columns, with the first row most significant. Equal columns may be
+interchanged. Encode a row $U$ by $\sum_{i\in U}2^i$, and take the
+lexicographically least list of eight codes. Equal codes of two
+packings identify an explicit relabelling. The calculation keeps
+ordered classes of equal column prefixes and splits each class,
+putting ones first when adding a row. At each step it tries all
+admissible rows giving the smallest next code. Larger codes at the
+first difference cannot win.
+
+\heading{Exchange test}
+List all non-row triples touching $M$. For $1\le j\le4$ consider
+$j$ pairwise non-touching triples on this list. Let $D$ be the set
+of rows they touch. The $j$ triples cannot all occur if
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item $|D|<j$, or
+\item $|D|=j$ and replacing $D$ by these triples gives a disconnected
+packing, or a spanning packing of smaller priority.
+\end{itemize}
+Indeed the replacement would enlarge $M$ or contradict the conditions
+just established. A connected replacement losing support gives no
+such exclusion. The test with $j=1$ deletes individual triples.
+
+\newpage
+\sect{3}{Testing an upper list}
+Throughout a branch let $L$ be an upper list of triples and $Y$ the
+triples already required. A surviving possibility must satisfy
+$M\subseteq Y\subseteq\HH\subseteq L$. We use the following necessary
+conditions from Sections 3--4 of~\cite{prev}. They apply because the
+reductions there decrease the number of members without increasing
+the packing number.
+
+\heading{Completions}
+Each pair of a triple must have a completion outside that triple,
+and any two pairs of the triple must between them have at least two
+distinct outside completions. Delete a triple failing either test
+in $L$.
+
+\heading{Supports}
+At a point $i$ form the graph $G$ of possible pairs $ab$ with
+$iab\in L$. Try subsets $U$ of its active vertices that include
+all neighbours forced at $i$ by $Y$. The actual link must be a
+spanning subgraph of $G[U]$ for one such $U$. The following lower
+bounds hold for its order $q$, minimum degree and number of edges.
+The first five columns use the irreducible graph counts in~\cite{prev}.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$q$ & 5 & 6 & 7 & 8 & 9 & $\ge10$\\
+\midrule
+Minimum degree &3&4&2&2&2&2\\
+Edges &8&12&12&15&14&$q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Smaller orders are impossible. In particular if there are fewer
+than ten possible edges, or at most six possible vertices, delete
+vertices with fewer than three possible neighbours in that link.
+
+We may also discard $U$ if for some nonempty $X\subseteq U$ the
+graph $G[U\ol X]$ has at least $|X|$ components of order one or two.
+An actual spanning subgraph would have at least as many, contradicting
+the small component test of~\cite{prev}. The code uses this test
+only for $7\le q\le11$ and $2\le |X|\le q/2$.
+Remove triples requiring a neighbour in none of the remaining supports.
+Repeat deletions and reject any branch losing a required triple.
+
+\heading{Cuts and explicit covers}
+Let $Q$ be the pairs present in $L$, and $n$ the order. The internal
+pairs of any bipartition cover $L$. A uniformly random balanced cut
+therefore requires
+\[
+  |Q|\frac{\lfloor(n-1)/2\rfloor}{n-\mathbf{1}_{2\mid n}}\ge 17
+\]
+for a counterexample, by the probability that a fixed pair is internal. For $n=11,12$, for example, at least $38$ pairs are
+necessary since this probability is $5/11$.
+We also try individual cuts and greedy covers. In the latter test we
+check directly that the chosen pairs, at most sixteen, cover the list.
+The same cover works on any later list contained in its coverage.
+
+\newpage
+\sect{4}{The finite exclusion}
+In reverse order of deletion of leaves of a spanning tree we can
+generate every connected packing by adding rows. Try all triples
+meeting the current union, using at most two new points and sharing
+at most one point with each old row. Identify isomorphic packings
+after each step. The class counts for two through eight rows are
+\[
+ 1,\quad3,\quad10,\quad37,\quad209,\quad1\,513,\quad14\,843.
+\]
+There are $1,30,354$ classes on eight, nine and ten points,
+respectively, already excluded by~\cite{prev}. The remaining
+$14\,458$ are the possible initial packings in Section 2.
+
+\heading{Branching}
+Begin with the upper list from Section 2 and require all rows.
+Record forbidden sets of alternatives from the exchange test. Split
+on a triple $T$, deleting it in one branch. In the other require $T$,
+shortening each forbidden set containing $T$ by removing $T$ from it.
+A forbidden singleton therefore deletes its only triple. These two
+branches exhaust the possibilities. The program may skip tests,
+including some exchanges, but it rejects only by the preceding rules.
+A node left without a rejection gives an inconclusive search.
+
+\heading{Computation}
+For speed first allow exchanges of size at most two, then at most
+three and finally at most four. Each inconclusive search starts afresh
+at the next stage. Limits of $5\,000$ and $40\,000$ recursive calls
+at the first two stages only trigger this restart. The last stage is
+unrestricted. The counts below are by the first stage proving
+exclusion, with each packing counted exactly once.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Points & Classes & Two & Three & Four\\
+\midrule
+11&1\,644&1\,616&21&7\\
+12&3\,447&3\,428&14&5\\
+13&4\,072&4\,062&7&3\\
+14&3\,048&3\,044&4&0\\
+15&1\,570&1\,569&1&0\\
+16&551&551&0&0\\
+17&126&126&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{eight.cpp} excludes all classes. A separate
+program \texttt{classes.cpp} enumerates packings by permuting rows
+within ties of their point-degree multisets and sorting the incidence
+columns. It checks that the first list contains every class exactly
+once. This second check concerns the catalogue. The branching
+calculation is performed by the first program. This proves
+Theorem 1.\hfill$\square$
+
+\newpage
+\sect{5}{Saving pairs in the links of four-sets}
+Take any maximum packing $M$ of $m$ rows in $\F$, on $n$ active
+points. A private member of a row is a non-row touching only that
+row. Two private members at one row must touch, since otherwise
+they could replace it together.
+
+Call $U=H+d$ a \emph{book} if it has at least three private
+members $H+e$ with the same triple $H$. Here and below $+$ adds a
+point. All private members at $U$ then contain $H$, as any other
+private member could touch at most one of the three. Call the book
+\emph{clean} if no other row contains two points of $H$.
+An unclean book has at most $n-6$ private members. Indeed another
+row containing two points of $H$ has two points outside $U$, and
+neither can serve as $e$ by privacy.
+
+For each $v$ write $L_v$ for its triple link and $P_v$ for the
+packing given by projecting the $d_v$ rows containing $v$. Let
+$A_v$ be the triples of $L_v$ touching none of $P_v$. Let $c_v$
+count the clean books $H+v$. We claim
+\begin{align}
+ \tau(L_v)&\le B_v:=3d_v-2c_v+\tau(A_v),\notag\\
+ \tau(L_v\ol P_v)&\le3d_v-3c_v+\tau(A_v). \tag{1}
+\end{align}
+Pay for $A_v$ and buy the three pairs of each projected row except
+the $c_v$ triples $H$. We show this covers $L_v\ol P_v$. Adding
+one pair per omitted row then proves the first inequality.
+
+Suppose $T$ escapes and lift it to $R=T+v$. It meets a clean
+book $H+v$ in $v$ and a pair of $H$. No row avoiding $v$ touches
+$R$, since it would contain $T$ and thus two points of $H$.
+Consequently all rows touching $R$ are omitted books
+$H_i+v$, where $H_i=T-x_i+y_i$. The $x_i$ are distinct and the
+$y_i$ are distinct since the rows form a packing. There are at most
+three indices.
+
+At each index retain two possible private replacements $H_i+e_i$
+with $e_i\notin R$. Only $e_i=x_i$ could spoil this choice among
+at least three options. Each avoids touching $R$. Two replacements
+at different indices have just one common point in $T$, so they
+touch only if $e_i=y_j$ and $e_j=y_i$. Thus at most one of the
+four choices at a pair of indices is forbidden. With at most three
+pairs, the union bound leaves a simultaneous choice. Privacy
+allows us to keep every untouched row. Adding $R$ now enlarges
+$M$, proving (1).
+
+\newpage
+\sect{6}{The count through sixteen}
+Let $b$ count books, $s$ the other rows having at least two private
+members, and $a,z$ those with one and zero, respectively. Then
+\[
+ \tau(\F)\le4m-3b-s-\mathbf{1}_{a>0}.
+\]
+This is Lemma 6 of~\cite{prev} with one extra saving. If $a>0$,
+pick one row $U=H+d$ with unique private member $H+e$. Choose
+$h\in H$ and pay $H$, $U-h$ and $\{d,e,h\}$ in place of its four
+faces. These cover every member in $U+e$ and every member through
+$H$. A member touching both $U$ and $H+e$ is among these. For an
+uncovered member touching $U$ the unique private member is therefore
+a valid replacement. The simultaneous choice in Section 11
+of~\cite{prev} allows exactly this one extra singleton list.
+
+Assume Theorem 2 fails and choose a counterexample with the fewest
+members, $m\le16$. By~\cite{prev}, $n\ge12$. Since
+$\tau(\F)\ge3m+1$, we have $3b+s+\mathbf{1}_{a>0}\le m-1$ and
+$b\le5$. Lifting a triple in $A_v$ gives a private member adding
+$v$ at a row missing $v$, since the only face avoiding $v$ belongs
+to at most one row. Across all $v$, each clean book supplies at most
+$n-4$ such triples but saves two pairs in (1). Each unclean book
+supplies at most $n-6$. An $s$-row costs at most two pairs in total.
+Indeed its private members either add the same point, in which
+case two disjoint pairs of the row suffice, or are two additions
+through one face. Thus
+\begin{align*}
+ \sum_v B_v
+ &\le12m+(n-6)b+2s+a=13m+(n-7)b+s-z\\
+ &\le14m-1+(n-10)b-\mathbf{1}_{a>0}-z .
+\end{align*}
+For $p_v=\nu(L_v)$ and any maximum $P$ of $L_v$, buy its triples
+as faces and lift a cover of $L_v\ol P$ with $v$. The residual
+family avoids $v$ and has no face in $P$. It has packing number $q\le m-p_v$, since its packing combines
+with the lifted $P$~\cite{dav}. Minimality gives
+\[
+ 3m+1\le p_v+\tau(L_v\ol P)+3q.
+\]
+So $\tau(L_v\ol P)\ge2p_v+1$. Theorem 1 gives $p_v\ge9$ and
+$B_v\ge\tau(L_v)\ge19$. Thus
+$19n\le223+5(n-10)$ forces $n=12$. The sum is at most $233$,
+so some $v$ has $\tau(L_v)=19$. There $p_v=9$ and $q=m-9$.
+Choose $M$ afresh by lifting $P$ and adjoining a residual maximum.
+Then $d_v=9$, $A_v$ is empty, and $19\le27-3c_v$ by (1). Hence
+$B_v\ge23$ and $\sum B_u\ge232$. For $b\le4$ the upper bound is
+$231$. For $b=5$ we have $m=16$, $s=a=0$, $z=11$, giving at most
+$222$. This proves Theorem 2.\hfill$\square$
+
+\newpage
+\sect{7}{The Erdős--Sauer decomposition bound}
+Consider a simple $r$-uniform hypergraph $G$ on $n$ vertices,
+$r\ge3$. Let $\F$ be the family of vertex sets of copies of
+$\K$ in $G$. Give the vertices any fixed order. Group members of
+$\F$ by their first $r-3$ vertices, remove this common prefix
+from each group, and split the resulting four-sets into components
+under sharing a triple.
+
+\heading{Corollary 3}
+Suppose every component has packing number at most sixteen or
+uses at most eleven points. Then $G$ admits a partition into at most
+$\ex_r(n,\K)$ copies of $\K$ and single edges in total. This holds,
+in particular, whenever $G$ has no seventeen pairwise
+edge-disjoint simplices.
+
+\begin{proof}
+Theorem 2 and the eleven-point bound in~\cite{prev} pay at most
+three times the packing number in each final component. Packings
+combine across components. To lift the bound one rank, take the
+first active point $v$ of a $k$-set family and a maximum packing
+of size $p$ in its link. Pay the $p$ projected members themselves
+and lift a cover of the link for at most another $(k-2)p$ faces.
+A residual packing of size $q$ combines with the lifted $p$ members.
+The component hypothesis is hereditary under deletion and passes to
+the first link. Induction on rank and then order gives
+$\tau\le(k-1)(p+q)\le(k-1)\nu$. A packing within a final component
+also lifts with its fixed prefix.
+
+Removing a cover from $G$ leaves a simplex-free hypergraph, so
+$|E(G)|-\ex_r(n,\K)\le\tau(\F)\le r\nu(\F)$. Using the packed
+simplices and the remaining single edges gives $|E(G)|-r\nu(\F)$
+parts, as required~\cite{er}.
+\end{proof}
+\heading{Reproduction}
+From the repository root run \texttt{python3 ci/check\_eight.py}
+with a C++20 compiler. The checks of~\cite{prev} are in the same
+repository. Javi Lopez directed the work and used OpenAI Codex
+extensively for research, proof development, code, testing and
+preparation of this article.
+
+\begingroup\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{prev} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/aade1299d8a1017b324fad039e77dfcd41f7a132/paper.pdf}{Pair covers of triples and triple covers of four-sets}, 17 December 2026.
+\bibitem{par} A. Parker.
+\href{https://arxiv.org/abs/2406.06501}{New bounds on a generalization of Tuza's conjecture}.
+Electron. J. Combin. \textbf{32} (2025), P2.20.
+\end{thebibliography}
+\endgroup
+\end{document}

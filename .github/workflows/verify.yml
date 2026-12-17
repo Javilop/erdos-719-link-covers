@@ -1,4 +1,4 @@
-name: Lean reductions and both finite computations
+name: Lean reductions and three finite computations
 'on':
   workflow_dispatch:
 permissions:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [ten-points, packing-levels]
+        job: [ten-points, packing-levels, eight-rows]
     env:
       CXX: g++
       CXXFLAGS: -O3 -march=native
@@ -48,6 +48,11 @@ jobs:
           python3 -B -O ci/check_levels.py | tee results/packing-levels.txt
           g++ -O3 -std=c++20 src/choices.cpp -o choices
           ./choices | tee results/choices.txt
+      - name: Exclude eight-row packings and check the class list separately
+        if: matrix.job == 'eight-rows'
+        run: |
+          set -euo pipefail
+          python3 -B -O ci/check_eight.py | tee results/eight-rows.txt
       - name: Attach results to this revision
         run: |
           set -euo pipefail

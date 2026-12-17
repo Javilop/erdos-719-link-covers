@@ -1,0 +1,67 @@
+name: Check both finite reductions
+'on':
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.job }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [ten-points, packing-levels]
+    env:
+      CXX: g++
+      CXXFLAGS: -O3 -march=native
+      JOBS: '4'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Record revision and check all published files
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          sha256sum --check SHA256SUMS | tee results/hashes.txt
+          g++ --version
+          python3 --version
+      - name: Install nauty for the independent graph lists
+        if: matrix.job == 'ten-points'
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends nauty
+          command -v nauty-geng || command -v geng
+      - name: Two computations of the ten-point bound and six rejection tests
+        if: matrix.job == 'ten-points'
+        run: |
+          set -euo pipefail
+          python3 -B -O src/audita10.py | tee results/ten-points.txt
+      - name: Regenerate and independently verify the 6457 levels
+        if: matrix.job == 'packing-levels'
+        run: |
+          set -euo pipefail
+          python3 -B -O ci/check_levels.py | tee results/packing-levels.txt
+          g++ -O3 -std=c++20 src/choices.cpp -o choices
+          ./choices | tee results/choices.txt
+      - name: Attach results to this revision
+        run: |
+          set -euo pipefail
+          {
+            echo "## ${{ matrix.job }} · $GITHUB_SHA"
+            echo '~~~text'
+            cat results/${{ matrix.job }}.txt
+            if test -f results/choices.txt; then cat results/choices.txt; fi
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Archive logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.job }}-checks
+          path: results/
+          retention-days: 30

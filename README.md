@@ -1,0 +1,53 @@
+# Pair covers of triples and triple covers of four-sets
+
+**Javi Lopez · 17 December 2026** · [Paper](paper.pdf) · [TeX](paper.tex) · [Public verification](https://github.com/Javilop/erdos-719-link-covers/actions/workflows/verify.yml)
+
+For a family of $k$-sets, let $\nu$ denote the maximum number of members that can be chosen without a common $(k-1)$-face between any two. Let $\tau$ be the minimum number of faces needed to cover the family by containment. The families below are arbitrary. They need not arise from cliques of a graph or hypergraph.
+
+| Family | Hypothesis | Result |
+| --- | --- | --- |
+| Triples | $\nu \le 7$ | $\tau \le 2\nu$ |
+| Triples | At most 10 points | Some maximum packing $P$ satisfies $\tau(\mathcal H \setminus P) \le 2\nu$. The ordinary bound holds here for $\nu \ne 9$. |
+| Four-sets | $\nu \le 14$ **or** at most 11 points | $\tau \le 3\nu$ |
+| $k$-sets, $k \ge 4$ | Every component of each final ordered link has packing number at most 14 or uses at most 11 points | $\tau \le (k-1)\nu$ |
+
+For the last row, group members by their first $k-4$ points in a fixed order. Remove that prefix, and split the remaining four-sets into components by shared triples. The two conditions may apply to different components. Section 2 of the paper gives the deduction.
+
+**Application to [Erdős #719](https://www.erdosproblems.com/719).** The Erdős–Sauer decomposition bound follows for every $r\ge 3$ on $n\le r+8$ vertices, including rank three on eleven vertices. It also follows at any order if at most fourteen edge-disjoint simplices can be packed, or under the local condition of the last row applied to the family of simplex vertex sets. These are partial results for #719. The four-set theorem extends the [earlier result through packing number eight](https://github.com/Javilop/erdos-719-small-packings) by a different argument.
+
+## What is checked
+
+The [thirteen-page paper](paper.pdf) contains the mathematical proof. Its two finite steps have separate C++ computations. All certificates here are integers. The programs do not use a linear programming solver, randomized tests or a floating-point threshold.
+
+* **Ten points, Sections 3–6.** [diez.cpp](src/diez.cpp) builds graphs by degree and checks the price inequalities. [contraste10.cpp](src/contraste10.cpp) reads independent graph lists from nauty, enumerates link matchings directly and uses a different search for the third matching support. The two programs agree on 29 summaries. Both must reject a truncated price file and edits breaking each side of the price argument.
+* **Arbitrary order, Sections 7–9.** [seven.cpp](src/seven.cpp) regenerates [6,457 levels](levels.txt) byte for byte. [replay.cpp](src/replay.cpp) reconstructs all connected packings by a different canonicalization, checks coverage of the table and tests the exchange restriction at each level. It must reject a missing entry, a duplicate and a constant-level table.
+* **Four-sets, Sections 10–12.** The proof is by hand. As a supplementary test [choices.cpp](src/choices.cpp) checks the simultaneous choice assertion in Section 11 on 1,453,169 lists of codes. It compares codes using the two conflict rules proved there.
+
+## Reproduce
+
+Use Python 3.10 or later and GCC or Clang with C++20 and unsigned 128-bit integers. Install [nauty](https://pallini.di.uniroma1.it/) for the second ten-point check. On Ubuntu the package is `nauty`. The scripts accept `nauty-geng` or `geng` on the path, or `GENG` pointing to the binary. Run from the repository root.
+
+```bash
+sha256sum --check SHA256SUMS
+JOBS=4 python3 -B -O src/audita10.py
+JOBS=4 python3 -B -O ci/check_levels.py
+c++ -O3 -std=c++20 src/choices.cpp -o choices
+./choices
+```
+
+On macOS use `shasum -a 256 -c SHA256SUMS`. If needed pass `-isystem "$(xcrun --show-sdk-path)/usr/include/c++/v1"` to the last compile command. For the scripts set `CXX` and `CXXFLAGS` to override the compiler and optimization flags. Checks stay active under Python `-O` and C++ `-DNDEBUG`. The two larger runs can be performed independently.
+
+The first ten-point verifier can also run by itself without nauty.
+
+```bash
+cd src
+c++ -O3 -std=c++20 -pthread diez.cpp -o diez
+./diez 4
+```
+
+## Data and attribution
+
+* Files `src/Y3.dat` through `src/Y6.dat` have 12 integer key–price rows each. For packing sizes 7 through 9 the files contain a dummy entry and 1,044 integer prices in the order of Section 6. The verifier checks the inequalities from the prices themselves.
+* Each line in `levels.txt` contains packing size, ambient order, elimination level and the rows. The characters `0` through `9` and `A` through `E` denote points 0 through 14. For example, `09A` denotes the triple on points 0, 9 and 10.
+* The [sources](THIRD-PARTY-NOTICES.md) include the preceding results and computational dependencies. Javi Lopez directed the work and used OpenAI Codex extensively in developing the proofs, writing and testing programs, searching the literature and preparing the manuscript.
+* [MIT](LICENSE) covers original code. [CC BY 4.0](LICENSE-DATA) covers the manuscript and original accompanying data where applicable.

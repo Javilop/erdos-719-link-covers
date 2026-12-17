@@ -7,6 +7,7 @@ Mathlib.Data.Finset.Lattice.Fold
 Mathlib.Data.Finset.Max
 Mathlib.Data.Finset.Powerset
 Mathlib.Data.Fintype.Fin
+Mathlib.Data.Fintype.Perm
 Mathlib.Data.Fintype.Powerset
 Mathlib.Tactic.Choose
 Mathlib.Tactic.GCongr

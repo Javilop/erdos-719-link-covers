@@ -37,13 +37,16 @@ The [thirteen-page paper](paper.pdf) gives the initial bounds seven and fourteen
 
 ## Lean 4 proofs of the reductions
 
-The [Lean code](formal/Bridge.lean) reduces the original packing results and the first supplement, through eight and sixteen, to **explicit statements about finite families of triples**. The order result only needs the first one. Lean checks the deductions. The separate C++ programs, together with the arguments in Sections 3–9, justify the finite statements. The computations and their interpretation as those statements are outside the Lean kernel.
+[Bridge.lean](formal/Bridge.lean) gives the reductions for all three papers. Each proof lists the finite statements it uses. The mathematical arguments in the papers and the separate C++ and Python checks establish these inputs outside the Lean kernel.
 
 | Input | Exact requirement | Use |
 | --- | --- | --- |
 | [TenCheck](formal/Back.lean) | In every family of triples on `Fin 10`, there is a packing whose removal leaves a family covered by at most twice as many pairs as packed triples. This input does not require the packing to be maximum. | Gives the order bound on its own. |
 | [SevenCheck](formal/Fourteen.lean) | Every family of triples on `Fin 15` of packing number at most seven has a pair cover of size at most twice its packing number. | Together with `TenCheck`, gives the original packing bounds through seven and fourteen. |
 | [EightCheck](formal/Extension.lean) | Every family of triples on Fin 17 of packing number at most eight has a pair cover of size at most twice its packing number. | Replaces SevenCheck in the supplement, giving the bounds through eight and sixteen. |
+| [NineCheck](formal/Nine.lean) | The ordinary pair-cover inequality for triple families on `Fin 19` with packing number at most nine. | Gives the same inequality at any order through nine. |
+| [LinkGraphCheck](formal/FiniteGraph.lean) | On at most eleven active points, graphs with no matching reduction satisfy the lower bounds from Section 2, and those satisfying the [deletion condition](formal/Grow.lean) satisfy the weaker bound used at the end of Section 9. | Graph link sizes in the second supplement. |
+| [CutGraphCheck](formal/FiniteGraph.lean) | On eleven or twelve points, minimum degree at least five and at least 21 internal edges in every bipartition imply the edge, degree and correction bounds in Sections 7 and 9. | Shadow sizes in the second supplement. |
 
 Each input is a parameter of the relevant theorems. None is declared as an axiom. An axiom report for an implication certifies the deduction while leaving the premises visible.
 
@@ -54,7 +57,9 @@ Each input is a parameter of the relevant theorems. None is declared as an axiom
 
 For the supplement, [OneMore.lean](formal/OneMore.lean) saves a face at one extra row. [Broad.lean](formal/Broad.lean), [Nondiscount.lean](formal/Nondiscount.lean) and [Bill.lean](formal/Bill.lean) implement Section 5 with a sufficient test for the saving. A book with at most one possible private tip missing must be clean. This is enough for the sum, since all other books supply at most $n-6$ private members. The simultaneous choice theorem from the original proof replaces the direct three-position count. [Sixteen.lean](formal/Sixteen.lean) concludes the contradiction and [Extension.lean](formal/Extension.lean) applies it at every rank. The Lean reductions to Fin 10 and Fin 17 include the full analytic step to sixteen. The finite computations are checked separately in C++.
 
-The [verification workflow](.github/workflows/verify.yml) runs the Lean job and the computational checks at the same revision. The Lean job builds 49 project modules, inspects the axiom reports for 256 declarations, tests twelve alterations of the hypotheses or conclusion and replays the project in a fresh kernel.
+For nine and nineteen the inputs are exactly `NineCheck`, `LinkGraphCheck` and `CutGraphCheck`. Both graph statements use the fixed type `Fin 12`. The finite checks and the arguments in Sections 2–5, 7–9 of [nine.pdf](nine.pdf) justify them. [Bisect.lean](formal/Bisect.lean) derives the ordinary ten-point result from the nine-row input and a balanced cut. [Locate.lean](formal/Locate.lean) transfers all maximum-packing deletions to twelve points. [Shadow.lean](formal/Shadow.lean) proves that each cut provides a cover. The kernel checks the two block systems on [twelve](formal/Twelve.lean) and [thirteen](formal/Thirteen.lean) points and [the average over permutations](formal/Orbit.lean). [Squeeze.lean](formal/Squeeze.lean) combines the density estimates with the upper bounds 184 and 209. [Nineteen.lean](formal/Nineteen.lean) gives the local and global conclusions.
+
+The [verification workflow](.github/workflows/verify.yml) runs the Lean job and the computational checks at the same revision. The Lean job builds 65 project modules, inspects the axiom reports for 328 declarations, tests eighteen alterations of the hypotheses or conclusion and replays the project in a fresh kernel.
 
 From a new clone with Lean 4.33.1 available through elan, use the following commands. The first command fetches only the pinned Git revisions in the lockfile. The upstream check additionally needs Python 3 and curl.
 

@@ -72,7 +72,7 @@ jobs:
           retention-days: 30
 
   formal:
-    name: Lean reductions to Fin 10, 15 and 17
+    name: Lean reductions through nineteen
     timeout-minutes: 55
     runs-on: ubuntu-24.04
     env:
@@ -106,7 +106,7 @@ jobs:
           lake build --wfail | tee ../results/build.txt
           lake env lean -DwarningAsError=true Audit.lean | tee ../results/axioms.txt
           python3 -B ../ci/upstream.py --axioms ../results/axioms.txt
-      - name: Twelve edits that must fail in Lean
+      - name: Eighteen edits that must fail in Lean
         run: |
           set -euo pipefail
           python3 -B ci/negative-lean.py | tee results/negative-lean.txt

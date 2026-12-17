@@ -1,4 +1,4 @@
-"""Twelve independent changes to the restricted statements, in one Lean process.
+"""Eighteen independent changes to the restricted statements, in one Lean process.
 
 First compile the unaltered copies as a control. Each negative copy has a
 fresh declaration name and refers only to the original compiled project.
@@ -12,6 +12,12 @@ from tempfile import TemporaryDirectory
 formal = Path(__file__).resolve().parents[1] / "formal"
 source = (formal / "Bridge.lean").read_text()
 cases = [
+    ("second supplement global packing", "with_nineteen", "M.card ≤ 19", "M.card ≤ 20"),
+    ("second supplement local packing", "with_local_nineteen", "Mixed r 19 11", "Mixed r 20 11"),
+    ("second supplement local order", "with_local_nineteen", "Mixed r 19 11", "Mixed r 19 12"),
+    ("nine-triple input", "with_nineteen", "nine : NineCheck", "nine : True"),
+    ("graph input", "with_nineteen", "graph : LinkGraphCheck", "graph : True"),
+    ("cut input", "with_nineteen", "cut : CutGraphCheck", "cut : True"),
     ("supplement global packing", "with_sixteen", "M.card ≤ 16", "M.card ≤ 17"),
     ("supplement local packing", "with_local_sixteen", "Mixed r 16 11", "Mixed r 17 11"),
     ("supplement local order", "with_local_sixteen", "Mixed r 16 11", "Mixed r 16 12"),

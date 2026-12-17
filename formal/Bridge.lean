@@ -1,4 +1,4 @@
-import Extension
+import Nineteen
 
 /- Match the telescope of Erdős 719 outside our additional hypotheses.
    Lean checks each application without importing a conjecture as a proof. -/
@@ -47,5 +47,22 @@ theorem with_sixteen (ten : TenCheck) (eight : EightCheck) :
         D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1) := by
   intro r hr n H cap h
   exact erdos_719_sixteen ten eight hr h cap
+
+theorem with_local_nineteen (nine : NineCheck) (graph : LinkGraphCheck) (cut : CutGraphCheck) :
+    ∀ r : ℕ, 3 ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))), Mixed r 19 11 (simplices H r) →
+    H.IsUniform r → ∃ D : Finset (Finset (Fin n)),
+      H.IsCompleteHypergraphDecomposition r D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1) := by
+  intro r hr n H cap h
+  exact erdos_719_local_nineteen nine graph cut hr h cap
+
+theorem with_nineteen (nine : NineCheck) (graph : LinkGraphCheck) (cut : CutGraphCheck) :
+    ∀ r : ℕ, 3 ≤ r → ∀ (n : ℕ) (H : Finset (Finset (Fin n))),
+      (∀ M ⊆ simplices H r, Packed M → M.card ≤ 19) →
+    H.IsUniform r → ∃ D : Finset (Finset (Fin n)),
+      H.IsCompleteHypergraphDecomposition r D ∧
+        D.card ≤ Hypergraph.cliqueExtremalNumber n r (r + 1) := by
+  intro r hr n H cap h
+  exact erdos_719_nineteen nine graph cut hr h cap
 
 end Sauer.Links

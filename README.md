@@ -23,7 +23,39 @@ The [thirteen-page paper](paper.pdf) contains the mathematical proof. Its two fi
 * **Arbitrary order, Sections 7–9.** [seven.cpp](src/seven.cpp) regenerates [6,457 levels](levels.txt) byte for byte. [replay.cpp](src/replay.cpp) reconstructs all connected packings by a different canonicalization, checks coverage of the table and tests the exchange restriction at each level. It must reject a missing entry, a duplicate and a constant-level table.
 * **Four-sets, Sections 10–12.** The proof is by hand. As a supplementary test [choices.cpp](src/choices.cpp) checks the simultaneous choice assertion in Section 11 on 1,453,169 lists of codes. It compares codes using the two conflict rules proved there.
 
-## Reproduce
+## Lean 4 proof of the reductions
+
+The [Lean code](formal/Bridge.lean) reduces the decomposition results to **two explicit statements about finite families of triples**. Lean checks the deductions. The separate C++ programs, together with the arguments in Sections 3–9, justify the finite statements. The computations and their interpretation as those two statements are outside the Lean kernel.
+
+| Input | Exact requirement | Use |
+| --- | --- | --- |
+| [TenCheck](formal/Back.lean) | In every family of triples on `Fin 10`, there is a packing whose removal leaves a family covered by at most twice as many pairs as packed triples. This input does not require the packing to be maximum. | Gives the order bound on its own. |
+| [SevenCheck](formal/Fourteen.lean) | Every family of triples on `Fin 15` of packing number at most seven has a pair cover of size at most twice its packing number. | Together with `TenCheck`, gives both packing bounds. |
+
+Both inputs are parameters of the relevant theorems. Neither is declared as an axiom. An axiom report for an implication certifies the deduction while leaving the premises visible.
+
+* [Support.lean](formal/Support.lean) proves Lemma 5. More generally, [finite_triples](formal/Fourteen.lean) reduces the bound for any fixed packing limit $b$ at arbitrary order to $2b+1$ points. It uses no finite computation.
+* [Selection.lean](formal/Selection.lean), [Augment.lean](formal/Augment.lean) and [Buy.lean](formal/Buy.lean) prove the simultaneous choice and Lemma 6, without invoking the code-list test.
+* [Pin.lean](formal/Pin.lean) proves the counting contradiction in Section 12. [Mixed.lean](formal/Mixed.lean) passes from four-sets to arbitrary ordered links.
+* [Bridge.lean](formal/Bridge.lean) displays all additional conditions in the order of the quantifiers used by [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/719.lean). [The upstream check](ci/upstream.py) compares five definitions and the restricted conclusions bytewise or after folding whitespace as appropriate.
+
+The [verification workflow](.github/workflows/verify.yml) runs the Lean job and the two independent computational jobs at the same revision. The Lean job builds 40 project modules, inspects the axiom reports for 227 declarations, tests eight alterations of the hypotheses or conclusion and replays the project in a fresh kernel.
+
+From a new clone with Lean 4.33.1 available through elan, use the following commands. The first command fetches only the pinned Git revisions in the lockfile. The upstream check additionally needs Python 3 and curl.
+
+```bash
+python3 -B ci/fetch.py
+python3 -B ci/upstream.py --upstream
+cd formal
+lake exe cache get $(cat MathlibModules.txt)
+lake build --wfail
+lake env lean -DwarningAsError=true Audit.lean > ../axioms.txt
+python3 -B ../ci/upstream.py --axioms ../axioms.txt
+python3 -B ../ci/negative-lean.py
+lake env leanchecker --fresh -v Audit
+```
+
+## Reproduce the C++ checks
 
 Use Python 3.10 or later and GCC or Clang with C++20 and unsigned 128-bit integers. Install [nauty](https://pallini.di.uniroma1.it/) for the second ten-point check. On Ubuntu the package is `nauty`. The scripts accept `nauty-geng` or `geng` on the path, or `GENG` pointing to the binary. Run from the repository root.
 
@@ -50,4 +82,4 @@ c++ -O3 -std=c++20 -pthread diez.cpp -o diez
 * Files `src/Y3.dat` through `src/Y6.dat` have 12 integer key–price rows each. For packing sizes 7 through 9 the files contain a dummy entry and 1,044 integer prices in the order of Section 6. The verifier checks the inequalities from the prices themselves.
 * Each line in `levels.txt` contains packing size, ambient order, elimination level and the rows. The characters `0` through `9` and `A` through `E` denote points 0 through 14. For example, `09A` denotes the triple on points 0, 9 and 10.
 * The [sources](THIRD-PARTY-NOTICES.md) include the preceding results and computational dependencies. Javi Lopez directed the work and used OpenAI Codex extensively in developing the proofs, writing and testing programs, searching the literature and preparing the manuscript.
-* [MIT](LICENSE) covers original code. [CC BY 4.0](LICENSE-DATA) covers the manuscript and original accompanying data where applicable.
+* [MIT](LICENSE) covers original code. See [the formal sources](THIRD-PARTY-NOTICES.md#formal-sources) for the extracted Apache 2.0 material. [CC BY 4.0](LICENSE-DATA) covers the manuscript and original accompanying data where applicable.

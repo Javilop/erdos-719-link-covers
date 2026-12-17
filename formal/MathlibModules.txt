@@ -1,0 +1,15 @@
+Mathlib.Algebra.BigOperators.Group.Finset.Basic
+Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+Mathlib.Algebra.BigOperators.Ring.Finset
+Mathlib.Algebra.Module.NatInt
+Mathlib.Algebra.Order.BigOperators.Group.Finset
+Mathlib.Data.Finset.Lattice.Fold
+Mathlib.Data.Finset.Max
+Mathlib.Data.Finset.Powerset
+Mathlib.Data.Fintype.Fin
+Mathlib.Data.Fintype.Powerset
+Mathlib.Tactic.Choose
+Mathlib.Tactic.GCongr
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.Push
+Mathlib.Tactic.Ring

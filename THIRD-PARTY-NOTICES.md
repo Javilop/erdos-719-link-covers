@@ -10,6 +10,8 @@ The paper cites the original problem, the general packing conjecture, earlier bo
 
 The independent ten-point computation calls the external `geng` executable from [nauty and Traces](https://pallini.di.uniroma1.it/) by Brendan D. McKay and Adolfo Piperno. No nauty source or binary is redistributed. The source of the manuscript and all price and level data are included. Software and data terms are in [LICENSE](LICENSE) and [LICENSE-DATA](LICENSE-DATA).
 
+The second supplement also uses [CaDiCaL](https://github.com/arminbiere/cadical) 2.1.2 to generate LRAT traces. Only positive-hint deductions are accepted by the independent RUP checker included here. The external solver and graph generator are not distributed with this repository.
+
 ## Formal sources
 
 [Statement.lean](formal/Statement.lean) extracts five definitions from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean) with a reduced set of imports. [Bridge.lean](formal/Bridge.lean) and the related conclusions adapt the [Erdős 719 statement](https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/719.lean) by restricting it to the indicated hypotheses. These source materials are copyright 2026 The Formal Conjectures Authors and licensed under [Apache 2.0](formal/LICENSE-Formal-Conjectures.txt).

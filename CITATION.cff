@@ -1,19 +1,19 @@
 cff-version: 1.2.0
-message: "Please cite the paper, its supplement for the bounds eight and sixteen, and the exact verification revision."
+message: "Please cite the paper, the applicable supplements, and the exact verification revision."
 title: "Pair covers of triples and triple covers of four-sets"
 authors:
   - family-names: Lopez
     given-names: Javi
 type: software
-version: "1.3.0"
+version: "1.4.0"
 license: MIT
 repository-code: "https://github.com/Javilop/erdos-719-link-covers"
 date-released: 2026-12-17
 preferred-citation:
   type: unpublished
-  title: "Pair covers of triples and triple covers of four-sets"
+  title: "Packing nine triples and nineteen four-sets"
   authors:
     - family-names: Lopez
       given-names: Javi
   year: 2026
-  url: "https://github.com/Javilop/erdos-719-link-covers/blob/main/paper.pdf"
+  url: "https://github.com/Javilop/erdos-719-link-covers/blob/main/nine.pdf"

@@ -1,4 +1,4 @@
-name: Lean reductions and three finite computations
+name: Lean reductions and finite packing checks
 'on':
   workflow_dispatch:
 permissions:
@@ -137,3 +137,87 @@ jobs:
           name: lean-reductions
           path: results/
           retention-days: 30
+
+  nine:
+    name: Nine rows · ${{ matrix.group }} ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {group: data, part: 0, parts: 1}
+          - {group: low, part: 0, parts: 6}
+          - {group: low, part: 1, parts: 6}
+          - {group: low, part: 2, parts: 6}
+          - {group: low, part: 3, parts: 6}
+          - {group: low, part: 4, parts: 6}
+          - {group: low, part: 5, parts: 6}
+          - {group: high, part: 0, parts: 4}
+          - {group: high, part: 1, parts: 4}
+          - {group: high, part: 2, parts: 4}
+          - {group: high, part: 3, parts: 4}
+    env:
+      CXX: g++
+      CXXFLAGS: -O3 -march=native
+      JOBS: '4'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check revision and file integrity
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          sha256sum --check SHA256SUMS > results/hashes.txt
+          g++ --version
+          python3 --version
+      - name: Install graph generator
+        if: matrix.group == 'data'
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends nauty
+      - name: Use CaDiCaL from the pinned Lean release
+        if: matrix.group == 'high'
+        run: bash ci/install-lean.sh
+      - name: Run the graph checks or a disjoint part of the packing list
+        run: |
+          set -euo pipefail
+          if [[ '${{ matrix.group }}' == 'high' ]]; then
+            command -v cadical
+            cadical --version
+          fi
+          python3 -B -O ci/check_nine.py --group '${{ matrix.group }}' --part ${{ matrix.part }} --parts ${{ matrix.parts }} \
+            --ledger results/rows-${{ matrix.group }}-${{ matrix.part }}.txt | tee results/nine.txt
+          { echo '~~~text'; cat results/nine.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Archive results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nine-${{ matrix.group }}-${{ matrix.part }}
+          path: results/
+          retention-days: 30
+
+  account:
+    name: Verify the union of all 188,007 classes
+    needs: nine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: nine-*
+          path: results
+      - name: Check revision identities and account for every class exactly once
+        run: |
+          set -euo pipefail
+          files=(results/nine-*/rows-*.txt)
+          test "${#files[@]}" = 10
+          for f in results/nine-*/revision.txt; do test "$(cat "$f")" = "$GITHUB_SHA"; done
+          python3 -B -O ci/check_nine.py --combine "${files[@]}" | tee summary.txt
+          { echo '~~~text'; cat summary.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,538 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Packing nine triples and nineteen four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-link-covers}{\texttt{github.com/Javilop/erdos-719-link-covers}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\markref}[1]{\textbf{\color{sea}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing nine triples and nineteen four-sets}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 17 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pt}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\contact}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\cc}{\operatorname{cov}}
+\newcommand{\st}{\mathcal S}
+\newcommand{\mnu}{\operatorname{match}}
+\newcommand{\spt}{\operatorname{supp}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Packing nine triples and\\ nineteen four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 17 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the Aharoni--Zerbib bound through packing number nine
+for triples and nineteen for four-sets. The first step excludes
+$188\,007$ isomorphism classes of connected packings. For the second,
+we use a property of the links in a smallest counterexample. In
+a link of packing number ten, removing \emph{any} maximum packing
+must leave all graph links irreducible on their original supports.
+This forces a lower bound on the number of four-sets. Averaging a
+small block design gives the opposite inequality.
+
+\sect{1}{Statements}
+All families are finite and simple. In a family of $k$-sets, a
+\emph{face} is a $(k-1)$-set. Two members touch if they share a
+face. A packing consists of mutually non-touching members. Write
+$\nu$ for the maximum packing size and $\tau$ for the minimum
+number of faces covering all members by inclusion. Points are the
+elements of the union.
+
+\heading{Theorem 1}
+For any triple family $\HH$, if $\nu(\HH)\le9$ then
+$\tau(\HH)\le 2\nu(\HH)$.
+
+\heading{Theorem 2}
+For any four-set family $\F$, if $\nu(\F)\le19$ then
+$\tau(\F)\le 3\nu(\F)$.
+
+These results concern arbitrary families, as in~\cite{az}. They
+extend the bounds eight and sixteen of~\cite{eight}. Both factors
+are attained for each positive packing number in range by taking
+disjoint copies of the family of all $k$-sets on $k+1$ points.
+Theorem 1 also settles the ordinary inequality on at most ten
+points. For $\nu\ge10$ the internal pairs of a balanced cut already
+cost at most twenty. Section 11 gives a local condition for the
+decomposition bound in Erdős Problem 719.
+
+\heading{Materials}
+The papers, code and reproduction instructions are available at
+\begin{center}\repo.\end{center}
+
+\newpage
+\sect{2}{Irreducible graph links}
+For a triple family a point $u$ has graph link $G_u$ with edges
+$ab$ for triples $uab$. Use only the endpoints of its edges.
+In a graph a \emph{reduction} consists of a nonempty matching $J$
+of $h$ edges and at most $h$ vertices meeting every edge outside
+$J$ incident to an endpoint of $J$. A graph with no reduction is
+irreducible. Graphs below use only active vertices. We use the neighbourhood argument of~\cite{dav,ex}.
+
+Suppose a triple family violates $\tau\le2\nu$ and every subfamily
+of smaller packing number satisfies it. Each graph link is
+irreducible. Otherwise pay for the $h$ pairs of a reduction and
+pair $u$ with the at most $h$ covering vertices. This covers the $h$
+triples on $J$ and all their contacts. A packing in the rest combines
+with the $h$ triples, giving a contradiction.
+
+We record the bounds used below. On $q$ active vertices an
+irreducible graph has $q\ge5$, minimum degree at least two,
+and the following lower bounds. The entries through nine are
+from~\cite[Sections 3--6]{prev}. For $q\ge12$ we only need the
+minimum degree bound.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$q$ & 5&6&7&8&9&10&11\\
+\midrule
+Minimum degree &3&4&2&2&2&2&2\\
+Edges $\lambda(q)$ &8&12&12&15&14&15&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q=10,11$, respectively, \texttt{geng}~\cite{nauty}
+gives $11\,058$ and $34\,050$ graphs of minimum degree two or
+more and at most $q+4$ edges, up to isomorphism. Every one has
+a reduction. The verification in \texttt{graphs9.cpp} generates
+matchings by successively taking or skipping the first free vertex.
+After deleting the matching edges, retain edges incident to matched
+vertices. Test for a vertex cover of size at most $h$ by branching
+on the two ends of an uncovered edge.
+
+By the small component test of~\cite[Section 3]{prev}, deleting
+any nonempty set $X$ of vertices from an irreducible graph leaves
+fewer than $|X|$ components of order one or two in total. Also
+every component of an irreducible graph is itself irreducible.
+
+\newpage
+\sect{3}{The nine rows}
+Choose a counterexample to Theorem 1 with the fewest triples. By
+\cite{eight} it has packing number nine. Every maximum packing is
+connected, joining rows that have a point in common. Indeed each
+triple touches a row by maximality, and the rows it touches all
+belong to one component since any two pairs of a triple meet.
+The triples assigned to a component have packing number equal
+to its row count, since their packings combine with the other
+rows. Multiple components would therefore give a cover.
+
+Some maximum packing spans all points by~\cite[Lemma 5]{prev}.
+A connected nine-row packing spans at most $3+2\cdot8=19$ points.
+Among spanning maxima minimize the number of intersecting row
+pairs, then the canonical code of~\cite[Section 2]{eight}, with
+nine rows. Call the result $M$. The code orders rows by increasing
+intersection degree, minimizing over ties, with points labelled
+by decreasing lexicographic incidence column. A row is encoded
+by the sum of the powers of two indexed by its point labels.
+
+\heading{Generation}
+Start with one triple. Add a row intersecting an earlier row
+and repeating no pair, adjoining at most two new points. Keep
+one copy per code. Every connected packing arises this way by
+following a spanning tree. The first program generates $188\,007$
+classes. The second program checks the list by a different
+canonicalization, using row permutations and sorted point
+incidences as in~\cite[Section 4]{eight}.
+
+\heading{Exchanges}
+All candidate triples touch $M$. For $j$ mutually non-touching
+non-row candidates, let $D$ be the set of rows they touch. Forbid
+their simultaneous occurrence if $|D|<j$, or if $|D|=j$ and
+replacing $D$ by the candidates gives a disconnected packing or
+a spanning packing with smaller priority. The exchange would
+respectively increase the size, violate connectedness or contradict
+our choice of $M$. We use $1\le j\le4$ and can skip tests already
+implied by smaller forbidden lists.
+
+\newpage
+\sect{4}{Eliminating classes}
+The calculation maintains required triples and an upper list
+of possible triples, initially requiring the rows. It first uses
+the tests of~\cite[Section 3]{eight} with the bounds of Section 2.
+
+\heading{Necessary conditions}
+Each used pair has at least two completions by minimum degree.
+For any two pairs of a triple there are at least two distinct
+outside completions between them. Otherwise in the link at their
+common point the edge formed by the other points gives a reduction
+using the sole possible outside completion.
+
+At a point, try possible sets of neighbours containing the required
+ones. On each set the upper link must contain a spanning graph
+meeting the degree and edge bounds of Section 2. We test the bounds
+on the upper graph itself. We can also apply the small component
+test on that graph: removing edges cannot decrease the number
+of components of order at most two. Eliminate neighbours in
+none of the surviving sets. Discard any branch losing a required
+triple.
+
+Internal pairs of any bipartition cover all triples. Thus on $n$
+points the upper list must use at least $19$ internal pairs in
+expectation in a uniformly random balanced cut. The probability
+for each used pair is $\lfloor(n-1)/2\rfloor/(n-\mathbf1_{2\mid n})$.
+A particular cut or a directly checked cover of at most eighteen
+pairs also excludes the list and any subset it covers.
+
+\heading{Search}
+Branch on including or excluding a triple, shortening forbidden
+lists on inclusion. A used pair with only two possible completions
+forces both. All early stops for work limits are inconclusive. The
+program restarts these classes from the root with a larger exchange
+set or with a propositional test. Orders up to twelve use a final
+unlimited direct search. A class surviving any final test would
+cause failure. This gives a finite verification for Theorem 1
+together with the next section.
+\newpage
+\sect{5}{The propositional check}
+For each exported root use a Boolean for each possible triple
+and a Boolean for each possible pair. Require the rows, forbid the
+lists given by the exchange test, and equate a pair variable with
+the disjunction of its possible triples. Impose the completion
+conditions of Section 4. We also impose three consequences of
+irreducibility.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Every point has at least five neighbours. If the set of
+neighbours has size five or six, each vertex of the corresponding
+link has at most one non-neighbour among its other vertices.
+\item In a link, two active vertices cannot both be isolated after
+deleting two other vertices, by the small component test.
+\item If $abc$ and $ade$ occur on five points, some triple other
+than $ade$ through $ad$ or $ae$ avoids $b,c$. Otherwise in the
+link at $a$ take the matching $bc,de$ and the cover $b,c$.
+\end{itemize}
+These clauses are only necessary. A model or work limit at exchange
+depth three sends the class back to the root at depth four. Each
+successful solver call supplies a proof. A separate reader checks
+every added clause by negating it and following unit propagation
+hints to a contradiction, retaining old clauses. Acceptance requires
+a derivation of the empty clause.
+
+\heading{Counts}
+Each class is counted once. The final column counts classes excluded
+by checked propositional proofs. Direct limits at depths two and
+three are $300$ and $1\,200$ search entries, with $6\,000$ replacing
+$1\,200$ from thirteen points on.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Points&Classes&Direct 2&Direct 3&Direct 4&Propositional\\
+\midrule
+9&12&12&0&0&0\\
+10&448&379&38&31&0\\
+11&5293&4707&278&308&0\\
+12&21826&20622&769&435&0\\
+13&43339&41745&1426&0&168\\
+14&49857&48062&1616&0&179\\
+15&37530&36085&1306&0&139\\
+16&19744&19027&666&0&51\\
+17&7555&7340&203&0&12\\
+18&2048&2019&28&0&1\\
+19&355&355&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves Theorem 1.\hfill$\square$
+
+\newpage
+\sect{6}{A smallest four-set counterexample}
+Suppose Theorem 2 fails and choose a counterexample $\F$ with
+the fewest members. Let $m=\nu(\F)$ and write $n$ for the number
+of points. Let $L_v$ be the triple family obtained by deleting $v$
+from all members containing $v$. Write $p_v=\nu(L_v)$ and
+$t_v=\tau(L_v)$. For any maximum packing $P$ of $L_v$, let $q$
+be the packing number in the family avoiding $v$ and containing
+none of the triples of $P$. The link reduction~\cite{dav} gives
+\[
+ 3m+1\le p_v+\tau(L_v\ol P)+3q,\qquad q\le m-p_v.
+\]
+Indeed, buy the triples in $P$, lift the pair cover with $v$ and
+use minimality on the rest. The two packings combine. Hence
+\begin{equation}
+ t_v\ge\tau(L_v\ol P)\ge2p_v+1,\qquad p_v\ge10
+ \label{eq:remain}
+\end{equation}
+by Theorem 1. Thus $n\ge12$, since a balanced cut covers triples
+on ten or fewer points by at most twenty pairs.
+
+For any maximum packing of $\F$ we use the bounds
+of~\cite[Sections 5--6]{eight}, whose counting proof works for
+any $m$. Let $b$ count its books. These are rows with at least
+three private replacements through one face, where a private
+replacement touches only the given row. Write $s,a,z$ for the
+remaining row counts with at least two, one and zero private
+replacements respectively. The bounds are
+\begin{align}
+ 3b+s+\mathbf1_{a>0}&\le m-1,\label{eq:books}\\
+ \sum_v t_v\le\sum_v B_v
+ &\le14m-1+(n-10)b-\mathbf1_{a>0}-z. \label{eq:sum}
+\end{align}
+Here $B_v\ge t_v$ is the price of an explicit link cover. We
+only need its individual value when exactly $p_v$ rows contain
+$v$. Then $B_v=3p_v-2c_v$, and the cover after removing these
+projected rows costs at most $3p_v-3c_v$, where $c_v$ counts the
+clean books with tip $v$.
+
+Since $m\le19$ and $b\le6$, we have $21n\le265+6(n-10)$.
+Thus $n\le13$. If $m\le18$ the stronger bound
+$21n\le251+5(n-10)$ gives $n=12$.
+
+\newpage
+\sect{7}{Density on eleven or twelve points}
+For each $v$ take a maximum packing $P$ of $L_v$. From
+$L_v\ol P$ choose a subfamily $\HH$ of least size violating the
+ordinary inequality $\tau\le2\nu$. This is possible by~\eqref{eq:remain}.
+It has packing number at least ten, hence $\tau(\HH)\ge21$.
+Its links are irreducible by Section 2. Its support has order $s$
+equal to eleven or twelve. Let $Q$ be its graph of used pairs.
+
+\heading{Claim}
+$Q$ has at least 51 edges. For $s=11$, if five pairs are absent,
+we can make them all internal to a $5+6$ partition. Indeed the
+sum of the component orders minus one per component in the
+five-edge graph is at most five. Merge components if needed to
+bring this sum to five. Ignoring isolates, the possibilities are
+\[
+ 6,\ 5+2,\ 4+3,\ 4+2+2,\ 3+3+2,\ 3+2+2+2,\ 2+2+2+2+2.
+\]
+Each fits, and we fill with isolates. The present internal pairs
+would cover $\HH$ at cost at most $25-5=20$.
+
+For $s=12$, each point has at least five neighbours. If 16 pairs
+are absent, select any 16 of them. The resulting graph has maximum
+degree at most six. For each of the $2\,743\,400$ graphs of this
+type up to isomorphism, the verification in \texttt{graphs9.cpp}
+finds a cut of at least 30 edges in its 50-edge complement, by
+trying subsets with the last point fixed on one side. This would
+again give an internal cover costing at most twenty. This proves
+the claim.
+
+For $5\le q\le11$ Section 2 gives $\lambda(q)\ge4(q+1)/3$.
+Summing link sizes shows
+\[
+ 9|\HH|\ge4(2|E(Q)|+s)\ge452,\qquad |\HH|\ge51 .
+\]
+If $s=11$, every degree of $Q$ is at least six since at most four
+pairs are missing. Then $\lambda(q)\ge q+5$, so
+$3|\HH|\ge102+55=157$ and $|\HH|\ge53$.
+Since $\HH$ is disjoint from $P$ as a family, we obtain
+\[
+ |L_v|\ge p_v+51,\qquad |L_v|\ge p_v+53\quad\text{if }s=11.
+\]
+
+\newpage
+\sect{8}{Deleting an arbitrary maximum}
+Suppose $p_v=10$. Put $L=L_v$. Its graph link $G$ at any active
+point $u$ is irreducible. Indeed a reduction of size $h$ in $G$
+lifts to $h$ four-sets using $u,v$. Pay the two triples on each
+matching edge obtained by adding $u$ or $v$, and add $u,v$ to
+the at most $h$ covering vertices. This covers all contacts, so
+minimality on the remainder contradicts the choice of $\F$.
+
+For \emph{every} maximum $P$ in $L$, the family $L\ol P$ has
+packing number ten by~\eqref{eq:remain} and Theorem 1. Its graph
+links are irreducible by Section 2, since the theorem covers all
+smaller packing numbers. Deletion of $P$ removes a matching from
+$G$ and loses no active vertex, by its initial minimum degree two.
+Thus the shadow of $L$ is unchanged. The proof of Section 7 applies
+to $L\ol P$ itself, since it used only the cost and irreducibility.
+
+\heading{Extension criterion}
+Let $J$ be a matching of $h\ge1$ edges in $G$ such that $G\ol J$
+has a vertex cover of size at most $h+2$. Then the $h$ triples on
+$J$ through $u$ extend to a maximum packing in $L$. Otherwise the
+triples touching none of them have packing number at most $9-h$.
+Pay $J$, pair $u$ with the covering vertices and use Theorem 1 on
+the rest. The price $h+(h+2)+2(9-h)=20$ is impossible. Also
+any single triple extends, since its three pairs and at most
+$2\cdot8$ pairs in the residual family would suffice otherwise.
+
+\heading{Large matchings}
+On $7\le q\le11$ vertices $G$ has a matching of size $\lfloor q/2\rfloor$,
+except possibly for two components of order five. Indeed by
+Tutte--Berge~\cite{berge} an obstruction requires a set $X$ whose
+deletion leaves at least $|X|+2$ odd components, or $|X|+3$ in odd
+order. For $X$ empty use the minimum component order five. For
+$X$ nonempty at most $|X|-1$ components are isolates. Counting
+vertices leaves only $q=10$, $|X|=1$ and three components of order three. In such a component after deleting
+$x$, even a path suffices: for a vertex $c$ adjacent to $x$ with
+opposite edge $ab$, use matching $ab,cx$ and cover $c,x$.
+Such $c$ exists by minimum degree two unless the component is an
+isolated triangle, itself reducible.
+
+\newpage
+\sect{9}{A sharper density bound}
+Write $q=|V(G)|$ as in Section 8. We claim the following lower
+bounds for the graph links of $L$, before deletion.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$q$ & 5&6&7&8&9&10&11\\
+\midrule
+Edges &10&15&15&19&18&20&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q=5,6$ the graph is complete. Any particular edge can be
+removed in some maximum packing, and afterwards the minimum
+degree must still be at least three or four, respectively. The same
+reasoning applies inside a component of order five, settling the
+exception in Section 8.
+
+For larger $q$ choose a matching $J$ of size $h=\lfloor q/2\rfloor$.
+If the claimed bound fails, $G\ol J$ has at most
+$11,14,13,14,14$ edges for $q=7,8,9,10,11$ respectively. Hence it
+has an independent set of at least $2,2,3,3,4$ points, respectively,
+by Turán's theorem applied to its complement. For instance the
+minimum number of edges on eleven vertices with independence number
+at most three is
+$\binom42+\binom42+\binom32=15$.
+Thus $G\ol J$ has a vertex cover of size at most $h+2$.
+The extension criterion gives a maximum $P$ deleting $J$. Its
+residual link still has at least $\lambda(q)$ edges. Therefore
+$|E(G)|\ge h+\lambda(q)$, proving the claim.
+
+Let $Q$ be the shadow of $L$, $e=|E(Q)|$, and $k$ the number
+of vertices of degree eleven in $Q$. The table gives at least
+$2q$ edges per link, except for a loss of two when $q=11$.
+Consequently
+\[
+ 3|L|\ge4e-2k\ge194 .
+\]
+Indeed $e\ge51$. If $Q$ has eleven vertices then $k=0$.
+On twelve vertices the assertion holds for $e\ge55$ since $k\le12$.
+For $52\le e\le54$ the at least twelve missing edges use at least
+six vertices, so $k\le6$. For $e=51$ the fifteen missing edges
+cannot all lie on six vertices, since a balanced cut placing those
+six on one side would have only fifteen present internal pairs.
+Thus $k\le5$ in that case. We conclude that
+\[
+   p_v=10\quad\Longrightarrow\quad |L_v|\ge65.
+\]
+
+\newpage
+\sect{10}{Two block systems and the conclusion}
+If $n=12$, Section 7 gives $4|\F|\ge12\cdot63$, hence
+$|\F|\ge189$. On two groups of six points take a one-factorization
+of each complete graph with five common colours. Combine any
+two edges of the same colour from different groups, giving
+$45$ blocks. Add the three complements of the edges of a fixed
+colour in each group. The resulting 51 blocks meet pairwise in
+at most two points. A uniform permutation places on average at
+least $51\cdot189/\binom{12}4>19$ of them in $\F$, impossible.
+
+For $n=13$ we must have $m=19$. If $b=6$ in~\eqref{eq:books}
+then $s=a=0$ and $z=13$, so $\sum B_v\le270<13\cdot21$.
+Hence $b\le5$ and $\sum B_v\le280$ for any maximum packing.
+Some $t_v=21$, as $13\cdot22>280$. Then $p_v=10$ and the residual
+in Section 6 must have packing number nine. Combining the packings
+gives a maximum through $v$ in ten rows. For this choice,
+$21\le30-3c_v$ and $B_v=30-2c_v\ge24$.
+Therefore $\sum t_v\le277$. At most two points have $p_v>10$
+since each then has $t_v\ge23$.
+
+Sections 7 and 9 now give $4|\F|\ge11\cdot65+2\cdot62=839$,
+so $|\F|\ge210$. On $\mathbb Z/14\mathbb Z$ translate the following
+bases by even residues. The resulting 91 blocks meet pairwise
+in at most two points, as checked directly in \texttt{graphs9.cpp}.
+\[
+\begin{array}{llll}
+(0,1,2,6)&(0,2,4,10)&(0,1,3,4)&(0,1,5,10)\\
+(0,3,7,10)&(0,1,7,8)&(0,1,9,13)&(0,1,11,12)\\
+(0,5,6,11)&(0,2,5,7)&(0,2,9,11)&(0,3,6,9)\\
+(1,3,5,9)
+\end{array}
+\]
+Remove one point and its 26 blocks. The remaining 65 give an
+average of at least $65\cdot210/\binom{13}4>19$ members of $\F$
+under a uniform permutation. This contradiction proves
+Theorem 2.\hfill$\square$
+
+\heading{Corollary 3}
+For $r\ge3$ the Erdős--Sauer bound holds for every $r$-graph
+with no twenty edge-disjoint $(r+1)$-simplices. The precise
+local version follows on the next page.
+
+\newpage
+\sect{11}{Local form of the decomposition result}
+In a simple $r$-uniform hypergraph $G$ on $n$ vertices, let
+$\F$ be the family of vertex sets of the copies of $\K$, $r\ge3$.
+Order the vertices. Group members by their first $r-3$ vertices,
+remove that prefix in each group and take components of the
+remaining four-sets under sharing a triple.
+
+Suppose every component has packing number at most nineteen
+or uses at most eleven points. Then $G$ admits a partition into
+at most $\ex_r(n,\K)$ copies of $\K$ and single edges in total.
+
+\begin{proof}
+Theorem 2 and the eleven-point bound in~\cite{prev} pay at most
+three times the packing number in each final component. Packings
+combine across components. As in~\cite{dav,eight}, to lift the bound
+one rank take the first active point $v$ of a $k$-set family and a
+maximum packing of size $p$ in its link. Pay the $p$ projected
+members themselves and lift a cover of the link for at most another
+$(k-2)p$ faces. A residual packing of size $q$ combines with the
+lifted $p$ members. The component hypothesis is hereditary under
+deletion and passes to the first link. Induction on rank and then
+order gives $\tau\le(k-1)(p+q)\le(k-1)\nu$. A packing within a final
+component also lifts with its fixed prefix.
+
+Deleting an edge cover of the simplices leaves at most
+$\ex_r(n,\K)$ edges. Hence $|E(G)|-\ex_r(n,\K)\le\tau(\F)\le r\nu(\F)$.
+A maximum packing and the remaining single edges give
+$|E(G)|-r\nu(\F)$ parts~\cite{er}.
+\end{proof}
+\heading{Reproduction}
+Run \texttt{python3 ci/check\_nine.py} in the repository with
+a C++20 compiler, \texttt{geng} and CaDiCaL 2.1.2. The finite
+tests use C++ and Python. Javi Lopez directed the work and used
+OpenAI Codex extensively for research, proof development, coding,
+testing and preparation of this article.
+
+\begingroup\small
+\begin{thebibliography}{8}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{prev} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/aade1299d8a1017b324fad039e77dfcd41f7a132/paper.pdf}{Pair covers of triples and triple covers of four-sets}, 17 December 2026.
+\bibitem{ex} C. Davis and contributors. \href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erdős--Sauer problem}, 12 December 2026.
+\bibitem{eight} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/1c55a35dbec8ead6728dbeb105eda37f5d7758cb/eight.pdf}{Packing eight triples and sixteen four-sets}, 17 December 2026.
+\bibitem{nauty} B. D. McKay and A. Piperno. \href{https://pallini.di.uniroma1.it/}{nauty and Traces}. The graph generator \texttt{geng}.
+\bibitem{berge} \href{https://homepages.cwi.nl/~lex/files/tutteb.pdf}{The Tutte--Berge formula}.
+\end{thebibliography}
+\endgroup
+\end{document}

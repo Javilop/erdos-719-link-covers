@@ -99,6 +99,8 @@ c++ -O3 -std=c++20 -pthread diez.cpp -o diez
 ./diez 4
 ```
 
+A [separate verification guide](VERIFICATION-GUIDE-xhqdnr.md) maps the six finite inputs to the paper sections and programs that establish them. It also records a local Lean rebuild, a local rerun of these checks and independent reproductions, including a direct check of `CutGraphCheck`.
+
 ## Data and attribution
 
 * Files `src/Y3.dat` through `src/Y6.dat` have 12 integer key–price rows each. For packing sizes 7 through 9 the files contain a dummy entry and 1,044 integer prices in the order of Section 6. The verifier checks the inequalities from the prices themselves.

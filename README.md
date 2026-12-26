@@ -48,6 +48,8 @@ The [thirteen-page paper](paper.pdf) gives the initial bounds seven and fourteen
 | [LinkGraphCheck](formal/FiniteGraph.lean) | On at most eleven active points, graphs with no matching reduction satisfy the lower bounds from Section 2, and those satisfying the [deletion condition](formal/Grow.lean) satisfy the weaker bound used at the end of Section 9. | Graph link sizes in the second supplement. |
 | [CutGraphCheck](formal/FiniteGraph.lean) | On eleven or twelve points, minimum degree at least five and at least 21 internal edges in every bipartition imply the edge, degree and correction bounds in Sections 7 and 9. | Shadow sizes in the second supplement. |
 
+The written proof of `NineCheck` uses the result through eight, hence the earlier seven-row bound and the ordinary ten-point bound through packing size eight. The latter is the second sentence of Theorem 1(a), stronger than the allowance used for `TenCheck` in that range. The nine-row argument also uses the ordinary graph-link bounds of Section 2. The cut and block arguments for nineteen are separate. See [the corrected cut margin](CUT-MARGIN.md) for a sharper graph-only calculation.
+
 Each input is a parameter of the relevant theorems. None is declared as an axiom. An axiom report for an implication certifies the deduction while leaving the premises visible.
 
 * [Support.lean](formal/Support.lean) proves Lemma 5. More generally, [finite_triples](formal/Fourteen.lean) reduces the bound for any fixed packing limit $b$ at arbitrary order to $2b+1$ points. It uses no finite computation.
@@ -100,6 +102,10 @@ c++ -O3 -std=c++20 -pthread diez.cpp -o diez
 ```
 
 A [separate verification guide](VERIFICATION-GUIDE-xhqdnr.md) maps the six finite inputs to the paper sections and programs that establish them. It also records a local Lean rebuild, a local rerun of these checks and independent reproductions, including a direct check of `CutGraphCheck`.
+
+### Reproduce the two elimination groups without nauty
+
+[The nine-row replay](NINE-REPLAY.md) separates the 188,007 eliminations from catalogue and graph checks. It also explains how to check the original GitHub artifacts while they remain available. A ledger records outcomes and cannot replace a proof trace. The new [ledger audit](ci/ledger9.py) and the separate command `python3 -I -B ci/cut51.py` for the [cut bound](CUT-MARGIN.md) run outside the existing workflow.
 
 ## Data and attribution
 

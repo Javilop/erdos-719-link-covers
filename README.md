@@ -2,6 +2,8 @@
 
 **Javi Lopez · 17 December 2026** · [Paper](paper.pdf) · [TeX](paper.tex) · [Supplement](eight.pdf) · [Supplement TeX](eight.tex) · [Nine and nineteen](nine.pdf) · [TeX](nine.tex) · [Public verification](https://github.com/Javilop/erdos-719-link-covers/actions/workflows/verify.yml)
 
+[Short proof for the small packing cases](short/SHORT.md) · [Lean implication](short/ShortChain.lean) · [Rebuild](.github/workflows/short.yml). A single exchange search covers the 2,157 small cases. This route to the four triple inputs does not need the level replay or the separate ten-point programs. The large eight- and nine-row searches are still required.
+
 [**Packing nine triples and nineteen four-sets**](nine.pdf) extends the previous limits of [eight and sixteen](eight.pdf). The new proof also gives the ordinary pair-cover bound on ten points for every packing number.
 
 For a family of $k$-sets, let $\nu$ denote the maximum number of members that can be chosen without a common $(k-1)$-face between any two. Let $\tau$ be the minimum number of faces needed to cover the family by containment. The families below are arbitrary. They need not arise from cliques of a graph or hypergraph.

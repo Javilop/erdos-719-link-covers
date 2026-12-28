@@ -1,0 +1,59 @@
+name: Short proof for the small packing cases
+on:
+  push:
+    paths:
+      - 'short/**'
+      - '.github/workflows/short.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  finite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check file digests and recompute the 2157 cases
+        run: |
+          set -euo pipefail
+          sha256sum --strict -c SHA256SUMS
+          python3 -IBS short/base.py --jobs 2 --controls | tee "$RUNNER_TEMP/base.txt"
+          diff -u short/counts.txt "$RUNNER_TEMP/base.txt"
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check all file digests and install pinned Lean
+        run: |
+          set -euo pipefail
+          sha256sum --strict -c SHA256SUMS
+          bash ci/install-lean.sh
+      - name: Build original modules and check their axioms
+        run: |
+          set -euo pipefail
+          python3 -B ci/fetch.py
+          cd formal
+          lean --version
+          mapfile -t libs < MathlibModules.txt
+          lake exe cache get "${libs[@]}" || lake exe cache get "${libs[@]}"
+          lake build --wfail
+          lake env lean -DwarningAsError=true Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
+          python3 -B ../ci/upstream.py --axioms "$RUNNER_TEMP/axioms.txt"
+      - name: Check the original eighteen target edits
+        run: python3 -B ci/negative-lean.py
+      - name: Check new implication, six missing ranges and fresh kernel replay
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          cp ../short/ShortChain.lean .
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"
+          python3 -uIBS ../short/test_lean.py'

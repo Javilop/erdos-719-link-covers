@@ -2,6 +2,8 @@
 
 **Javi Lopez · 17 December 2026** · [Paper](paper.pdf) · [TeX](paper.tex) · [Supplement](eight.pdf) · [Supplement TeX](eight.tex) · [Nine and nineteen](nine.pdf) · [TeX](nine.tex) · [Public verification](https://github.com/Javilop/erdos-719-link-covers/actions/workflows/verify.yml)
 
+[Strict cover through seven in the irreducible connected case](neutral/README.md) · [Calculation](neutral/strict.py) · [Rebuild](.github/workflows/neutral.yml). This gives a shorter final step for Theorem 3 of [dd9k5x](https://erdosproblemaday.com/submission/dd9k5x).
+
 [Short proof for the small packing cases](short/SHORT.md) · [Lean implication](short/ShortChain.lean) · [Rebuild](.github/workflows/short.yml). A single exchange search covers the 2,157 small cases. This route to the four triple inputs does not need the level replay or the separate ten-point programs. The large eight- and nine-row searches are still required.
 
 [**Packing nine triples and nineteen four-sets**](nine.pdf) extends the previous limits of [eight and sixteen](eight.pdf). The new proof also gives the ordinary pair-cover bound on ten points for every packing number.

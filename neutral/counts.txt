@@ -1,0 +1,8 @@
+rows generated tested stage2 stage3 stage4
+3 3 3 2 1 0
+4 10 10 8 1 1
+5 37 37 35 1 1
+6 209 209 190 17 2
+7 1513 1513 1431 74 8
+PASS 1772 cases through size seven
+PASS 10 altered catalogues rejected

@@ -1,0 +1,63 @@
+name: NC02 independent finite check for NineCheck
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Run job 0 first or the remaining 23 jobs
+        required: true
+        default: pilot
+        type: choice
+        options:
+          - pilot
+          - remaining
+permissions:
+  contents: read
+
+jobs:
+  nc02:
+    name: NC02 batch ${{ matrix.job }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      max-parallel: 12
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(inputs.batch == 'pilot' && '[0]' || '[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,1]') }}
+    steps:
+      - name: Check out verification files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check inventory and install the hash-pinned Python wheels
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          sha256sum --strict -c SHA256SUMS
+          python3.12 -m venv "$RUNNER_TEMP/env"
+          "$RUNNER_TEMP/env/bin/python" -m pip --disable-pip-version-check install --only-binary=:all: --require-hashes -r nc02/requirements.txt
+          "$RUNNER_TEMP/env/bin/python" -m pip check
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+      - name: Build nauty 2.9.3
+        run: bash short/priority/tools.sh graphs
+      - name: Rebuild all incidence graphs in numerical order and check all five lists
+        run: |
+          set -euo pipefail
+          ln -s "$(command -v genbg)" "$RUNNER_TEMP/env/bin/nauty-genbg"
+          cp -R nc02/frozen "$RUNNER_TEMP/work"
+          bash "$RUNNER_TEMP/work/gencat.sh"
+          python3 -IBS nc02/check.py prepare "$RUNNER_TEMP/work"
+      - name: Run the frozen checker and validate each header against its log
+        timeout-minutes: 328
+        env:
+          JOB: ${{ matrix.job }}
+        run: python3 -IBS nc02/check.py run "$RUNNER_TEMP/work" "$JOB"
+      - name: Preserve raw logs including any inconclusive lines
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nc02-${{ matrix.job }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/work/chunk_*.head
+            ${{ runner.temp }}/work/chunk_*.log
+          if-no-files-found: error
+          retention-days: 14

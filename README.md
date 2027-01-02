@@ -2,6 +2,8 @@
 
 **Javi Lopez · 17 December 2026** · [Paper](paper.pdf) · [TeX](paper.tex) · [Supplement](eight.pdf) · [Supplement TeX](eight.tex) · [Nine and nineteen](nine.pdf) · [TeX](nine.tex) · [Public verification](https://github.com/Javilop/erdos-719-link-covers/actions/workflows/verify.yml)
 
+[Row-graph test for all four inputs to NineCheck](short/priority/README.md) · [Reproduction](short/priority/driver.py) · [Public calculation](.github/workflows/priority.yml). A variable-size exchange test uses a relabelling-invariant score on at most nine rows. The finite computations remain separate from the Lean implication.
+
 [Strict cover through seven in the irreducible connected case](neutral/README.md) · [Calculation](neutral/strict.py) · [Rebuild](.github/workflows/neutral.yml). This gives a shorter final step for Theorem 3 of [dd9k5x](https://erdosproblemaday.com/submission/dd9k5x).
 
 [Short proof for the small packing cases](short/SHORT.md) · [Lean implication](short/ShortChain.lean) · [Rebuild](.github/workflows/short.yml). A single exchange search covers the 2,157 small cases. This route to the four triple inputs does not need the level replay or the separate ten-point programs. The large eight- and nine-row searches are still required.

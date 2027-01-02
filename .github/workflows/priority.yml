@@ -1,0 +1,28 @@
+name: Recheck all four finite premises of NineCheck
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - name: Check out verification files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the release inventory
+        run: |
+          git rev-parse HEAD
+          sha256sum --strict -c SHA256SUMS
+      - name: Build nauty 2.9.3
+        run: bash short/priority/tools.sh graphs
+      - name: Build CaDiCaL 2.1.2
+        run: bash short/priority/tools.sh sat
+      - name: Recompute all classes, check RUP proofs and verify the partition
+        env:
+          CXX: g++
+          CXXFLAGS: -O3 -march=native
+        run: bash short/priority/check.sh

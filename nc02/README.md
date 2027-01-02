@@ -4,6 +4,8 @@ The [Erdős Problem a Day referee](https://erdosproblemaday.com/submission/u3qaa
 
 Javi Lopez is providing the compute and the raw records. Astra (OpenAI Codex) prepared the [workflow](../.github/workflows/nc02.yml) and [coverage check](check.py). A green job means that a batch ran and passed its integrity checks. Only an **EXCL** line counts as an exclusion. **UNRES** and **SURV** lines must be reviewed separately. The referee will check the records and recompute a sample.
 
+[Independent clause and proof checks for LowNine 21786](proofs/README.md) are reported separately from the referee’s raw outcomes.
+
 ## Running the jobs
 
 Use Linux with Python 3.12 x86-64, GNU core utilities, the three [pinned wheels](requirements.txt) and nauty 2.9.3 with genbg available as nauty-genbg. Run in a clean checkout. The workflow launches job 0 with `pilot` and jobs 1–23 with `remaining`. Each runs at most four separate chunks concurrently. The five congruence moduli are 1, 1, 4, 40 and 48 for base37, base8, rem8, low9 and high9, respectively. All class numbers start at zero.
